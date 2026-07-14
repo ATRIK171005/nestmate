@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VIT NestMate — Exclusive Roommate & Flatmate Finder for VIT Vellore</title>
+    <meta name="description" content="VIT NestMate helps VIT Vellore students find roommates for external flats, PGs, or hostel blocks. Connect instantly with verified Vitians.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Background Effects -->
+    <div class="bg-orbs">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+    <div class="grid-overlay"></div>
+
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">VIT<span>NestMate</span></a>
+            <div class="nav-links" id="navLinks">
+                <a href="#hero" class="nav-link">Home</a>
+                <a href="#how-it-works" class="nav-link">How It Works</a>
+                <a href="#listings" class="nav-link">Browse Rooms</a>
+                <button class="nav-cta" id="navPost">+ Post Listing</button>
+            </div>
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">Hostel Block & Room<br><span class="gradient-text">Allocation Matcher</span></h1>
+            <p class="hero-subtitle">Exclusive platform for VIT Vellore in-campus hostel room allocation & counseling. Connect with students who need a room or have empty bed vacancies!</p>
+            <div class="hero-search">
+                <div class="search-icon">🔍</div>
+                <input type="text" id="heroSearch" placeholder="Search by hostel block (Q, R, S, T, E, F...), branch, habits..." autocomplete="off">
+                <button id="heroSearchBtn" class="search-btn">Search</button>
+            </div>
+            <div class="hero-tags">
+                <span class="hero-tag" data-city="Men's Q & R Block (DLX AC)">📍 Q & R Block (Men DLX AC)</span>
+                <span class="hero-tag" data-city="Men's S & T Block (AC/Non-AC)">📍 S & T Block (Men AC/Non-AC)</span>
+                <span class="hero-tag" data-city="Ladies E & F Block (DLX AC)">📍 E & F Block (Ladies DLX AC)</span>
+                <span class="hero-tag" data-city="Ladies G & H Block">📍 G & H Block (Ladies)</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Bar -->
+    <section class="stats-bar" id="statsBar">
+        <div class="stat-item animate-on-scroll">
+            <span class="stat-number" data-target="0" id="statTotal">0</span>
+            <span class="stat-label">Total Listings</span>
+        </div>
+        <div class="stat-item animate-on-scroll">
+            <span class="stat-number" data-target="0" id="statHosts">0</span>
+            <span class="stat-label">Hosts Available</span>
+        </div>
+        <div class="stat-item animate-on-scroll">
+            <span class="stat-number" data-target="0" id="statSeekers">0</span>
+            <span class="stat-label">People Looking</span>
+        </div>
+        <div class="stat-item animate-on-scroll">
+            <span class="stat-number" data-target="0" id="statCities">0</span>
+            <span class="stat-label">VIT Areas Covered</span>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="how-it-works" id="how-it-works">
+        <h2 class="section-title animate-on-scroll">How <span class="gradient-text">VIT NestMate</span> Works</h2>
+        <p class="section-subtitle animate-on-scroll">Three simple steps to find your ideal VIT flatmate or hostel partner</p>
+        <div class="steps-grid">
+            <div class="step-card animate-on-scroll">
+                <div class="step-icon">📝</div>
+                <div class="step-number">01</div>
+                <h3>Post Your Listing</h3>
+                <p>Share your room details, budget, and preferences. Whether you're hosting or looking — we've got you covered.</p>
+            </div>
+            <div class="step-card animate-on-scroll">
+                <div class="step-icon">🔍</div>
+                <div class="step-number">02</div>
+                <h3>Browse & Filter</h3>
+                <p>Search listings by city, budget, room type, and lifestyle. Find someone who matches your vibe perfectly.</p>
+            </div>
+            <div class="step-card animate-on-scroll">
+                <div class="step-icon">🤝</div>
+                <div class="step-number">03</div>
+                <h3>Connect Instantly</h3>
+                <p>Contact hosts or seekers directly via phone, email, or WhatsApp. Move in when you're ready!</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Listings Section -->
+    <section class="listings-section" id="listings">
+        <h2 class="section-title animate-on-scroll">Browse <span class="gradient-text">Listings</span></h2>
+        <p class="section-subtitle animate-on-scroll">Find rooms and roommates near you</p>
+
+        <!-- Filter Bar -->
+        <div class="filter-bar animate-on-scroll">
+            <div class="filter-group">
+                <select id="filterLocation" class="filter-select">
+                    <option value="all">📍 All Hostel Blocks / Areas</option>
+                    <option value="Men's Q & R Block (DLX AC)">Men's Q & R Block (DLX AC)</option>
+                    <option value="Men's S & T Block (AC/Non-AC)">Men's S & T Block (AC/Non-AC)</option>
+                    <option value="Men's L, M, N & P Block">Men's L, M, N & P Block</option>
+                    <option value="Men's A to K Block">Men's A to K Block</option>
+                    <option value="Ladies E & F Block (DLX AC)">Ladies E & F Block (DLX AC)</option>
+                    <option value="Ladies G & H Block">Ladies G & H Block</option>
+                    <option value="Ladies A to D Block">Ladies A to D Block</option>
+                    <option value="VIT Apartment Type Hostels">VIT Apartment Type Hostels</option>
+                    <option value="External Flats (Gate 3 / Katpadi)">External Flats (Gate 3 / Katpadi)</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <select id="filterType" class="filter-select">
+                    <option value="all">🏠 All Roles</option>
+                    <option value="hosting">🛏️ Have Vacancy / Need Roommates</option>
+                    <option value="looking">🔍 Seeking Room / Group to Join</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <select id="filterGender" class="filter-select">
+                    <option value="all">🧑 Any Gender</option>
+                    <option value="Male">Male Student</option>
+                    <option value="Female">Female Student</option>
+                </select>
+            </div>
+            <div class="filter-group filter-search-group">
+                <input type="text" id="filterSearch" class="filter-search" placeholder="🔎 Search listings...">
+            </div>
+        </div>
+
+        <!-- Listings Grid -->
+        <div class="listings-grid" id="listingsGrid">
+            <!-- Rendered by JS -->
+        </div>
+
+        <!-- Empty State -->
+        <div class="empty-state" id="emptyState" style="display:none;">
+            <div class="empty-icon">🏠</div>
+            <h3>No listings found</h3>
+            <p>Try adjusting your filters or be the first to post a listing!</p>
+            <button class="empty-cta" id="emptyPost">+ Post a Listing</button>
+        </div>
+    </section>
+
+    <!-- Floating Action Button -->
+    <button class="fab" id="fabPost" title="Post a Listing">+</button>
+
+    <!-- POST LISTING MODAL -->
+    <div class="modal-overlay" id="postModal" style="display:none;">
+        <div class="modal">
+            <button class="modal-close" id="postModalClose">&times;</button>
+            <h2 class="modal-title">Post a <span class="gradient-text">Listing</span></h2>
+            <p class="modal-subtitle">Share your room or find one — it takes less than 2 minutes</p>
+            <form id="postForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="formName">Full Name *</label>
+                        <input type="text" id="formName" placeholder="e.g. Rahul Sharma" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="formAge">Age *</label>
+                        <input type="number" id="formAge" placeholder="e.g. 22" min="18" max="60" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="formGender">Gender *</label>
+                        <select id="formGender" required>
+                            <option value="">Select</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                            <option value="Any">Any / Non-binary</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="formType">I am... *</label>
+                        <select id="formType" required>
+                            <option value="">Select Status</option>
+                            <option value="hosting">Have Vacancy / Need Roommates (We have empty beds)</option>
+                            <option value="looking">Seeking Room / Group to Join (Need a room)</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="formLocation">Hostel Block / Area *</label>
+                        <select id="formLocation" required>
+                            <option value="">Select Hostel Block</option>
+                            <option value="Men's Q & R Block (DLX AC)">Men's Q & R Block (DLX AC)</option>
+                            <option value="Men's S & T Block (AC/Non-AC)">Men's S & T Block (AC/Non-AC)</option>
+                            <option value="Men's L, M, N & P Block">Men's L, M, N & P Block</option>
+                            <option value="Men's A to K Block">Men's A to K Block</option>
+                            <option value="Ladies E & F Block (DLX AC)">Ladies E & F Block (DLX AC)</option>
+                            <option value="Ladies G & H Block">Ladies G & H Block</option>
+                            <option value="Ladies A to D Block">Ladies A to D Block</option>
+                            <option value="VIT Apartment Type Hostels">VIT Apartment Type Hostels</option>
+                            <option value="External Flats (Gate 3 / Katpadi)">External Flats (Gate 3 / Katpadi)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="formRoomType">Room / Bed Configuration *</label>
+                        <select id="formRoomType" required>
+                            <option value="">Select Bed Type</option>
+                            <option value="1-Bed AC / Non-AC">1-Bed AC / Non-AC Room</option>
+                            <option value="2-Bed DLX AC / Non-AC">2-Bed DLX AC / Non-AC Room</option>
+                            <option value="3-Bed AC / Non-AC">3-Bed AC / Non-AC Room</option>
+                            <option value="4-Bed AC / Non-AC">4-Bed AC / Non-AC Room</option>
+                            <option value="6-Bed Shared Room / Flat">6-Bed Shared Room / Flat</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="formDescription">Description *</label>
+                    <textarea id="formDescription" rows="4" placeholder="Describe the room, area, amenities, your preferences..." required></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="formPhone">Phone *</label>
+                        <input type="tel" id="formPhone" placeholder="+91 9876543210" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="formEmail">Email *</label>
+                        <input type="email" id="formEmail" placeholder="you@email.com" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>VIT Student Lifestyle & Preferences</label>
+                    <div class="lifestyle-checkboxes">
+                        <label class="checkbox-pill"><input type="checkbox" value="Non-Smoker"> Non-Smoker</label>
+                        <label class="checkbox-pill"><input type="checkbox" value="Morning 8 AM Classes"> Morning 8 AM Classes</label>
+                        <label class="checkbox-pill"><input type="checkbox" value="Night Owl Coder"> Night Owl Coder</label>
+                        <label class="checkbox-pill"><input type="checkbox" value="FFCS Same Slots"> FFCS Same Slots</label>
+                        <label class="checkbox-pill"><input type="checkbox" value="Quiet Study Vibe"> Quiet Study Vibe</label>
+                        <label class="checkbox-pill"><input type="checkbox" value="Vegetarian Only"> Vegetarian Only</label>
+                        <label class="checkbox-pill"><input type="checkbox" value="VIT Gym Enthusiast"> VIT Gym Enthusiast</label>
+                        <label class="checkbox-pill"><input type="checkbox" value="Clean & Tidy"> Clean & Tidy</label>
+                        <label class="checkbox-pill"><input type="checkbox" value="No Guests / Strict Rules"> No Guests / Strict Rules</label>
+                        <label class="checkbox-pill"><input type="checkbox" value="Weekend Outings"> Weekend Outings</label>
+                    </div>
+                </div>
+                <button type="submit" class="form-submit">🚀 Post My Listing</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- CONTACT MODAL -->
+    <div class="modal-overlay" id="contactModal" style="display:none;">
+        <div class="modal contact-modal-content">
+            <button class="modal-close" id="contactModalClose">&times;</button>
+            <h2 class="modal-title">Contact <span class="gradient-text" id="contactName"></span></h2>
+            <div class="contact-info-grid">
+                <div class="contact-info-card">
+                    <div class="contact-info-icon">📞</div>
+                    <div class="contact-info-text">
+                        <span class="contact-info-label">Phone</span>
+                        <span class="contact-info-value" id="contactPhone"></span>
+                    </div>
+                    <button class="copy-btn" id="copyPhone" title="Copy">📋</button>
+                </div>
+                <div class="contact-info-card">
+                    <div class="contact-info-icon">✉️</div>
+                    <div class="contact-info-text">
+                        <span class="contact-info-label">Email</span>
+                        <span class="contact-info-value" id="contactEmail"></span>
+                    </div>
+                    <button class="copy-btn" id="copyEmail" title="Copy">📋</button>
+                </div>
+            </div>
+            <a href="#" class="whatsapp-btn" id="whatsappLink" target="_blank">💬 Chat on WhatsApp</a>
+        </div>
+    </div>
+
+    <!-- DETAIL MODAL -->
+    <div class="modal-overlay" id="detailModal" style="display:none;">
+        <div class="modal detail-modal-content">
+            <button class="modal-close" id="detailModalClose">&times;</button>
+            <div class="detail-header" id="detailHeader"></div>
+            <div class="detail-body" id="detailBody"></div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a href="#" class="logo">VIT<span>NestMate</span></a>
+                <p>Exclusive roommate & flatmate finding portal for VIT Vellore students. Connect, coordinate FFCS slots, and move in — hassle free.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <a href="#hero">Home</a>
+                <a href="#how-it-works">How It Works</a>
+                <a href="#listings">Browse Rooms</a>
+            </div>
+            <div class="footer-contact">
+                <h4>Get in Touch</h4>
+                <p>📧 support@vitnestmate.app</p>
+                <p>📞 +91-7001913750</p>
+                <p>📍 VIT Vellore Campus, Tamil Nadu</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 VIT NestMate. Built with 💜 exclusively for VIT Vellore Vitians.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
